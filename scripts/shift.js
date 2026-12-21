@@ -133,6 +133,9 @@ async function main() {
     stoppedEarly: stop.requested,
     reason: Date.now() >= endAt ? 'window closed' : 'tick budget spent'
   });
+  // The runtime keeps timers alive after the last sweep, so a tick would hang
+  // until the scheduler killed it. Exit on purpose once the log is written.
+  process.exit(0);
 }
 
 main().catch((error) => {
