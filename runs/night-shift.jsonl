@@ -205,3 +205,9 @@
 {"at":"2026-12-21T19:20:01.361Z","level":"INFO","event":"sweep.idle","sweep":13,"note":"nothing new since the last sweep"}
 {"at":"2026-12-21T19:20:15.729Z","level":"INFO","event":"heartbeat","sweep":13,"waitedSeconds":15,"ledgerDone":5}
 {"at":"2026-12-21T19:20:15.731Z","level":"INFO","event":"shift.complete","sweeps":13,"minutes":183,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":false,"reason":"tick budget spent"}
+{"at":"2026-12-21T19:50:31.615Z","level":"INFO","event":"shift.boot","repo":"honojs/hono","engine":"keyword baseline (no model configured)","pid":1090,"endsAt":"2026-12-21T22:16:49.345Z","sweepsDone":13,"ledgerDone":5}
+{"at":"2026-12-21T19:50:31.989Z","level":"INFO","event":"taxonomy","labels":"enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware"}
+{"at":"2026-12-21T19:50:32.708Z","level":"INFO","event":"intake","sweep":14,"seen":5,"queued":0,"alreadyDone":5}
+{"at":"2026-12-21T19:50:32.710Z","level":"INFO","event":"sweep.idle","sweep":14,"note":"nothing new since the last sweep"}
+{"at":"2026-12-21T19:50:43.993Z","level":"INFO","event":"heartbeat","sweep":14,"waitedSeconds":15,"ledgerDone":5}
+{"at":"2026-12-21T19:50:43.999Z","level":"INFO","event":"shift.complete","sweeps":14,"minutes":214,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":true,"reason":"tick budget spent"}
