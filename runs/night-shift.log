@@ -229,3 +229,9 @@
 2026-12-21T21:23:21.410Z INFO  sweep.idle sweep=17 note=nothing new since the last sweep
 2026-12-21T21:23:28.749Z INFO  heartbeat sweep=17 waitedSeconds=15 ledgerDone=5
 2026-12-21T21:23:28.751Z INFO  shift.complete sweeps=17 minutes=307 ledger={"total":5,"done":5,"failed":0} stoppedEarly=false reason=tick budget spent
+2026-12-21T21:53:37.786Z INFO  shift.boot repo=honojs/hono engine=keyword baseline (no model configured) pid=978 endsAt=2026-12-21T22:16:49.345Z sweepsDone=17 ledgerDone=5
+2026-12-21T21:53:38.184Z INFO  taxonomy labels=enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware
+2026-12-21T21:53:38.857Z INFO  intake sweep=18 seen=5 queued=0 alreadyDone=5
+2026-12-21T21:53:38.859Z INFO  sweep.idle sweep=18 note=nothing new since the last sweep
+2026-12-21T21:53:46.186Z INFO  heartbeat sweep=18 waitedSeconds=15 ledgerDone=5
+2026-12-21T21:53:46.188Z INFO  shift.complete sweeps=18 minutes=337 ledger={"total":5,"done":5,"failed":0} stoppedEarly=false reason=tick budget spent
