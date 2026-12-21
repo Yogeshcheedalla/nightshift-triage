@@ -28,6 +28,8 @@ const once = process.argv.includes('--once');
  */
 const budgetArg = process.argv.find((arg) => arg.startsWith('--budget-seconds='));
 const budgetSeconds = once ? 1 : Number(budgetArg?.split('=')[1] ?? 0);
+const tickMode = budgetSeconds > 0;
+const HEARTBEAT_MS = 15_000;
 const stop = { requested: false };
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
@@ -114,7 +116,13 @@ async function main() {
     if (once) break;
     const remaining = Math.min(endAt, budgetEndsAt) - Date.now();
     if (remaining <= 0) break;
-    await sleep(Math.min(config.sweepPauseMs, remaining));
+    // Inside a tick the pause is short: the tick ends anyway, so there is no point
+    // sleeping away the whole budget. Heartbeats keep the log honest while it waits.
+    const pause = Math.min(config.sweepPauseMs, tickMode ? 30_000 : Number.POSITIVE_INFINITY, remaining);
+    for (let waited = 0; waited < pause; waited += HEARTBEAT_MS) {
+      await sleep(Math.min(HEARTBEAT_MS, pause - waited));
+      log.info('heartbeat', { sweep: shift.sweeps, waitedSeconds: Math.round((waited + HEARTBEAT_MS) / 1000), ledgerDone: ledger.stats().done });
+    }
   }
 
   const minutes = Math.round((Date.now() - Date.parse(shift.startedAt)) / 60_000);

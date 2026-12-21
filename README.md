@@ -100,7 +100,21 @@ Without a model endpoint the crew runs on its keyword baseline. Every ledger ent
 
 ## Results
 
-Filled from the measured run: see `reports/` for the morning report, `reports/accuracy.md` for the accuracy sample, `reports/pull-the-plug.md` for the crash test, and `runs/night-shift.log` for the timestamped log of the shift.
+Every number below comes from a file in this repository, not from a wish.
+
+**Accuracy against what humans did.** `npm run evaluate` samples issues the hono maintainers already labelled, evenly by kind, and scores the crew's kind against the kind their label implies.
+
+| Engine | Sample | Correct | Accuracy | bug P/R | feature P/R |
+| --- | --- | --- | --- | --- | --- |
+| Keyword baseline | 20 (10 bug, 10 feature) | 16 | 80% | 71.4% / 100% | 100% / 60% |
+
+Two honest caveats. The sample only contains two kinds because those are the only two the maintainers apply in bulk, so this is a two-class problem and not the eight-class one the crew emits. And the baseline gets its 80% by being generous with "bug": it never misses a bug (recall 100%) but a quarter of what it calls a bug a maintainer called something else (precision 71.4%). The model row of that table is empty until a model endpoint is configured; the harness fills it on the same sample.
+
+**Cost.** The baseline run costs nothing because it makes no model calls: `reports/accuracy.md` records 0 tokens over 0 calls. For a model run the same file reports the vendor's own token counts and the list price in `config/pricing.json`, and `runs/spend.jsonl` has the per-call line behind the total. There is no estimate anywhere in the chain.
+
+**Crash safety.** `npm run pull-the-plug` kills a live sweep with SIGKILL, restarts on the same state directory, and checks three things: no issue recorded twice, nothing lost, and no finished classification repeated. All three pass. Evidence: `reports/pull-the-plug.md`.
+
+**The shift.** The timestamped log is `runs/night-shift.log`, one line per step, and the morning report (`reports/morning-*.md`) sums the shift: issues triaged, throughput per hour, mean model latency, retries, rejections and cost.
 
 ## What comes next
 

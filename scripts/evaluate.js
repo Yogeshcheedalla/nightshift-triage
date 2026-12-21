@@ -21,6 +21,9 @@ loadDotEnv();
 
 const DAYS = Number(process.env.EVAL_DAYS ?? 120);
 const LIMIT = Number(process.env.EVAL_LIMIT ?? 30);
+// The repository's issue stream is mostly bugs, so a plain sample would flatter
+// any classifier that answers "bug". Sample per kind instead and say so.
+const PER_KIND = Number(process.env.EVAL_PER_KIND ?? 8);
 
 function score(rows, key) {
   const decided = rows.filter((row) => row[key] !== null);
@@ -49,10 +52,18 @@ async function main() {
   const taxonomy = buildTaxonomy(labels, { limit: config.taxonomyLimit });
 
   const sinceIso = new Date(Date.now() - DAYS * 86_400_000).toISOString();
-  const issues = await github.issues(config.targetRepo, { state: 'all', sinceIso, perPage: 100 });
-  const labelled = issues
-    .filter((issue) => humanKind(issue.labels.map((label) => label.name)) !== null)
-    .slice(0, LIMIT);
+  const issues = await github.issues(config.targetRepo, { state: 'all', sinceIso, perPage: 100, pages: 4 });
+  const byKind = new Map();
+  for (const issue of issues) {
+    const kind = humanKind(issue.labels.map((label) => label.name));
+    if (kind === null) continue;
+    const bucket = byKind.get(kind) ?? [];
+    if (bucket.length < PER_KIND) {
+      bucket.push(issue);
+      byKind.set(kind, bucket);
+    }
+  }
+  const labelled = [...byKind.values()].flat().slice(0, LIMIT);
 
   const spendBefore = readJsonl(config.paths.spend).filter((row) => row.corrupt === undefined).length;
   const rows = [];
@@ -95,7 +106,7 @@ async function main() {
   const lines = [];
   lines.push(`# Accuracy on ${config.targetRepo}`);
   lines.push('');
-  lines.push(`Sample: ${rows.length} issues from the last ${DAYS} days that maintainers had already labelled.`);
+  lines.push(`Sample: ${rows.length} issues from the last ${DAYS} days that maintainers had already labelled, sampled evenly by kind (up to ${PER_KIND} per kind) because the raw issue stream is mostly bugs.`);
   lines.push(`The target is the kind the human label implies. Engine: ${engine.label}.`);
   lines.push('');
   lines.push('| Engine | Decided | Correct | Accuracy |');

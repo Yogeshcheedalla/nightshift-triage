@@ -81,12 +81,22 @@ export function createGithubClient(config, { fetchImpl = globalThis.fetch, log =
       return data;
     },
 
-    /** Open issues touched since sinceIso, newest first. Pull requests are filtered out. */
-    async issues(repo, { sinceIso, state = 'open', perPage = 50 } = {}) {
-      const query = new URLSearchParams({ state, per_page: String(perPage), sort: 'updated', direction: 'desc' });
-      if (sinceIso) query.set('since', sinceIso);
-      const { data } = await get(`/repos/${repo}/issues?${query.toString()}`);
-      return data.filter((item) => item.pull_request === undefined);
+    /**
+     * Issues touched since sinceIso, newest first. Pull requests are filtered out.
+     * `pages` walks the pagination: the accuracy harness needs a wider window than
+     * one page holds.
+     */
+    async issues(repo, { sinceIso, state = 'open', perPage = 50, pages = 1 } = {}) {
+      const collected = [];
+      for (let page = 1; page <= pages; page += 1) {
+        const query = new URLSearchParams({ state, per_page: String(perPage), page: String(page), sort: 'updated', direction: 'desc' });
+        if (sinceIso) query.set('since', sinceIso);
+        const { data } = await get(`/repos/${repo}/issues?${query.toString()}`);
+        const issuesOnly = data.filter((item) => item.pull_request === undefined);
+        collected.push(...issuesOnly);
+        if (data.length < perPage) break;
+      }
+      return collected;
     }
   };
 }
