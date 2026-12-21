@@ -1,0 +1,25 @@
+{
+  "name": "nightshift-triage",
+  "version": "0.1.0",
+  "private": false,
+  "description": "An Omega agent crew that triages GitHub issues overnight and proves the work in the morning.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "shift": "node scripts/shift.js",
+    "morning": "node scripts/morning.js",
+    "evaluate": "node scripts/evaluate.js",
+    "pull-the-plug": "node scripts/pull-the-plug.js",
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/*.test.js",
+    "sonar": "npx --yes @sonar/scan"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0"
+  }
+}

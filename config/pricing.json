@@ -1,0 +1,6 @@
+{
+  "currency": "USD",
+  "inputPerMTok": 0.3,
+  "outputPerMTok": 2.5,
+  "note": "List price used for the cost column. Free-tier runs cost 0; the number here is what the same tokens would cost at paid list price."
+}

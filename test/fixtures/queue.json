@@ -1,0 +1,37 @@
+{
+  "queue": [
+    {
+      "number": 9001,
+      "title": "Crash when the request body is empty",
+      "body": "Calling the handler with an empty JSON body throws an unhandled exception and the worker exits. Stack trace attached. This started after the last release.",
+      "updated_at": "2026-12-21T00:00:00Z",
+      "labels": [],
+      "author_association": "NONE",
+      "comments": 2,
+      "url": "https://github.com/example/example/issues/9001",
+      "neighbours": []
+    },
+    {
+      "number": 9002,
+      "title": "Add support for streaming responses",
+      "body": "It would be nice to stream responses from the handler instead of buffering the whole body. This is a feature request for the next minor version.",
+      "updated_at": "2026-12-21T00:01:00Z",
+      "labels": [],
+      "author_association": "CONTRIBUTOR",
+      "comments": 0,
+      "url": "https://github.com/example/example/issues/9002",
+      "neighbours": []
+    },
+    {
+      "number": 9003,
+      "title": "Docs typo on the routing page",
+      "body": "The documentation example on the routing page has a typo in the import path. It says hono/adapter but should say hono/adapter/node.",
+      "updated_at": "2026-12-21T00:02:00Z",
+      "labels": [],
+      "author_association": "NONE",
+      "comments": 1,
+      "url": "https://github.com/example/example/issues/9003",
+      "neighbours": []
+    }
+  ]
+}
