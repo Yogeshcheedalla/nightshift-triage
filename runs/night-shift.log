@@ -1,0 +1,38 @@
+2026-12-21T16:16:49.346Z INFO  shift.boot repo=honojs/hono engine=keyword baseline (no model configured) pid=4216 endsAt=2026-12-21T22:16:49.345Z sweepsDone=0 ledgerDone=0
+2026-12-21T16:16:49.784Z INFO  taxonomy labels=enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware
+2026-12-21T16:16:50.271Z INFO  intake sweep=1 seen=5 queued=5 alreadyDone=0
+2026-12-21T16:16:50.333Z INFO  sweep.start sweep=1 issues=5 engine=heuristic
+2026-12-21T16:16:50.342Z INFO  checkpoint phase=after_superstep superstep=0
+2026-12-21T16:16:50.346Z INFO  classify.heuristic issue=5792 kind=bug
+2026-12-21T16:16:50.348Z INFO  checkpoint phase=after_superstep superstep=1
+2026-12-21T16:16:50.350Z INFO  verify.ok issue=5792 kind=bug labels=bug
+2026-12-21T16:16:50.351Z INFO  checkpoint phase=after_superstep superstep=2
+2026-12-21T16:16:50.353Z INFO  record issue=5792 key=triage:heuristic:honojs/hono#5792@2026-12-21T14:38:23Z kind=bug severity=medium
+2026-12-21T16:16:50.355Z INFO  checkpoint phase=after_superstep superstep=3
+2026-12-21T16:16:50.356Z INFO  classify.heuristic issue=5789 kind=bug
+2026-12-21T16:16:50.358Z INFO  checkpoint phase=after_superstep superstep=4
+2026-12-21T16:16:50.359Z INFO  verify.ok issue=5789 kind=bug labels=bug
+2026-12-21T16:16:50.362Z INFO  checkpoint phase=after_superstep superstep=5
+2026-12-21T16:16:50.363Z INFO  record issue=5789 key=triage:heuristic:honojs/hono#5789@2026-12-21T06:51:44Z kind=bug severity=medium
+2026-12-21T16:16:50.365Z INFO  checkpoint phase=after_superstep superstep=6
+2026-12-21T16:16:50.370Z INFO  classify.heuristic issue=5706 kind=feature
+2026-12-21T16:16:50.371Z INFO  checkpoint phase=after_superstep superstep=7
+2026-12-21T16:16:50.372Z INFO  verify.ok issue=5706 kind=feature labels=enhancement
+2026-12-21T16:16:50.374Z INFO  checkpoint phase=after_superstep superstep=8
+2026-12-21T16:16:50.376Z INFO  record issue=5706 key=triage:heuristic:honojs/hono#5706@2026-12-21T04:12:25Z kind=feature severity=medium
+2026-12-21T16:16:50.377Z INFO  checkpoint phase=after_superstep superstep=9
+2026-12-21T16:16:50.379Z INFO  classify.heuristic issue=5682 kind=bug
+2026-12-21T16:16:50.381Z INFO  checkpoint phase=after_superstep superstep=10
+2026-12-21T16:16:50.383Z INFO  verify.ok issue=5682 kind=bug labels=bug
+2026-12-21T16:16:50.386Z INFO  checkpoint phase=after_superstep superstep=11
+2026-12-21T16:16:50.387Z INFO  record issue=5682 key=triage:heuristic:honojs/hono#5682@2026-12-21T00:30:42Z kind=bug severity=medium
+2026-12-21T16:16:50.388Z INFO  checkpoint phase=after_superstep superstep=12
+2026-12-21T16:16:50.389Z INFO  classify.heuristic issue=5787 kind=bug
+2026-12-21T16:16:50.391Z INFO  checkpoint phase=after_superstep superstep=13
+2026-12-21T16:16:50.392Z INFO  verify.ok issue=5787 kind=bug labels=bug
+2026-12-21T16:16:50.395Z INFO  checkpoint phase=after_superstep superstep=14
+2026-12-21T16:16:50.396Z INFO  record issue=5787 key=triage:heuristic:honojs/hono#5787@2026-12-20T23:08:11Z kind=bug severity=medium
+2026-12-21T16:16:50.398Z INFO  checkpoint phase=after_superstep superstep=15
+2026-12-21T16:16:50.400Z INFO  checkpoint phase=after_superstep superstep=16
+2026-12-21T16:16:50.402Z INFO  checkpoint phase=finished superstep=16
+2026-12-21T16:16:50.403Z INFO  sweep.done sweep=1 status=succeeded issues=5 ms=118

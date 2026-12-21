@@ -42,7 +42,12 @@ export function openLedger(file) {
   };
 }
 
-/** The key for one issue at one revision: new activity makes it triageable again. */
-export function issueKey(repo, issue) {
-  return `triage:${repo}#${issue.number}@${issue.updated_at}`;
+/**
+ * The key for one issue at one revision under one engine. New activity makes the
+ * issue triageable again, and so does switching engines: a decision made by the
+ * keyword baseline is not the same decision a model would make, and the two must
+ * never shadow each other.
+ */
+export function issueKey(repo, issue, engine = 'any') {
+  return `triage:${engine}:${repo}#${issue.number}@${issue.updated_at}`;
 }

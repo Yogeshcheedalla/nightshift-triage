@@ -57,7 +57,7 @@ function decisionTools({ repo, ledger, taxonomy, log, engine }) {
     description: 'Write a verified decision to the append-only ledger under its idempotency key.',
     inputSchema: { issueNumber: 'number', decisionText: 'string', updatedAt: 'string' },
     execute: ({ issueNumber, decisionText, updatedAt }) => {
-      const key = issueKey(repo, { number: issueNumber, updated_at: updatedAt });
+      const key = issueKey(repo, { number: issueNumber, updated_at: updatedAt }, engine.kind);
       const decision = JSON.parse(String(decisionText));
       const entry = ledger.record(key, { repo, issue: issueNumber, updatedAt, engine: engine.kind, decision });
       log.info('record', { issue: issueNumber, key, kind: decision.kind, severity: decision.severity });

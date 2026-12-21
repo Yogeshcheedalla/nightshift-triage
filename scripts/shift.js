@@ -21,6 +21,13 @@ import { atomicWriteJson, ensureDir, loadDotEnv, readJson, sleep } from '../src/
 loadDotEnv();
 
 const once = process.argv.includes('--once');
+/**
+ * A tick is the cron-shaped mode: start the process, run sweeps until the
+ * budget is spent or the shift window closes, then exit cleanly. The next tick
+ * starts cold and resumes from the checkpoint and the ledger.
+ */
+const budgetArg = process.argv.find((arg) => arg.startsWith('--budget-seconds='));
+const budgetSeconds = once ? 1 : Number(budgetArg?.split('=')[1] ?? 0);
 const stop = { requested: false };
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
@@ -68,7 +75,8 @@ async function main() {
   log.info('taxonomy', { labels: taxonomy.labels.map((label) => label.name).join('|') });
 
   const endAt = Date.parse(shift.endsAt);
-  while (Date.now() < endAt && !stop.requested) {
+  const budgetEndsAt = budgetSeconds > 0 ? Date.now() + budgetSeconds * 1000 : Number.POSITIVE_INFINITY;
+  while (Date.now() < endAt && Date.now() < budgetEndsAt && !stop.requested) {
     const sweepId = shift.sweeps + 1;
     const snapshot = join(config.paths.sweeps, `sweep-${sweepId}.json`);
     let queue = [];
@@ -81,7 +89,7 @@ async function main() {
       queue = readJson(snapshot, { queue: [] }).queue;
       log.warn('sweep.snapshot.reuse', { sweep: sweepId, issues: queue.length });
     } else {
-      queue = (await planSweep({ config, github, ledger, log, sweepId })).queue;
+      queue = (await planSweep({ config, github, ledger, log, sweepId, engine: engine.kind })).queue;
     }
 
     if (queue.length === 0) {
@@ -104,7 +112,7 @@ async function main() {
     shift.sweeps = sweepId;
     atomicWriteJson(config.paths.shift, shift);
     if (once) break;
-    const remaining = endAt - Date.now();
+    const remaining = Math.min(endAt, budgetEndsAt) - Date.now();
     if (remaining <= 0) break;
     await sleep(Math.min(config.sweepPauseMs, remaining));
   }
@@ -114,7 +122,8 @@ async function main() {
     sweeps: shift.sweeps,
     minutes,
     ledger: ledger.stats(),
-    stoppedEarly: stop.requested
+    stoppedEarly: stop.requested,
+    reason: Date.now() >= endAt ? 'window closed' : 'tick budget spent'
   });
 }
 

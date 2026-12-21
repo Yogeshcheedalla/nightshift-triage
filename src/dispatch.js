@@ -20,10 +20,10 @@ function toQueueItem(issue) {
  * already holds (the idempotency key includes the issue revision), and takes a
  * bounded slice so one noisy hour cannot blow the night's budget.
  */
-export async function planSweep({ config, github, ledger, log, sweepId }) {
+export async function planSweep({ config, github, ledger, log, sweepId, engine = 'any' }) {
   const sinceIso = new Date(Date.now() - config.lookbackHours * 3_600_000).toISOString();
   const issues = await github.issues(config.targetRepo, { sinceIso, perPage: 50 });
-  const fresh = issues.filter((issue) => !ledger.has(issueKey(config.targetRepo, issue)));
+  const fresh = issues.filter((issue) => !ledger.has(issueKey(config.targetRepo, issue, engine)));
   const queue = fresh.slice(0, config.maxIssuesPerSweep).map(toQueueItem);
   const neighbours = issues
     .slice(0, 20)

@@ -36,5 +36,7 @@ test('the key carries the issue revision so new activity is triageable again', (
   const older = issueKey('o/r', { number: 7, updated_at: '2026-01-01T00:00:00Z' });
   const newer = issueKey('o/r', { number: 7, updated_at: '2026-01-02T00:00:00Z' });
   assert.notEqual(older, newer);
-  assert.match(older, /^triage:o\/r#7@/);
+  assert.match(older, /^triage:any:o\/r#7@/);
+  const otherEngine = issueKey('o/r', { number: 7, updated_at: '2026-01-01T00:00:00Z' }, 'model');
+  assert.notEqual(older, otherEngine);
 });

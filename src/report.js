@@ -11,8 +11,9 @@ function tally(values) {
 /** Everything the morning report says, computed from the ledger and the run logs. */
 export function collectFacts({ config, ledger }) {
   const shift = readJson(config.paths.shift, null);
-  const done = ledger.entries().filter((entry) => entry.status === 'done');
-  const failed = ledger.entries().filter((entry) => entry.status === 'failed');
+  const engine = shift?.engine;
+  const done = ledger.entries().filter((entry) => entry.status === 'done' && (engine === undefined || entry.engine === engine));
+  const failed = ledger.entries().filter((entry) => entry.status === 'failed' && (engine === undefined || entry.engine === engine));
   const spendRows = readJsonl(config.paths.spend).filter((row) => row.corrupt === undefined);
   const logRows = readJsonl(config.paths.logJsonl).filter((row) => row.corrupt === undefined);
 
@@ -54,7 +55,8 @@ export function collectFacts({ config, ledger }) {
  * and reports what moved underneath us overnight.
  */
 export async function driftCheck({ config, github, ledger, log }) {
-  const done = ledger.entries().filter((entry) => entry.status === 'done');
+  const engine = shift?.engine;
+  const done = ledger.entries().filter((entry) => entry.status === 'done' && (engine === undefined || entry.engine === engine));
   const rows = [];
   for (const entry of done) {
     try {

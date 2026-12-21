@@ -27,7 +27,7 @@ function fixture() {
   const ledger = openLedger(config.paths.ledger);
   ledger.record('k1', { issue: 1, engine: 'model', decision: { kind: 'bug', severity: 'high', labels: ['bug'], needs_info: false, duplicate_of: null, confidence: 0.9 } });
   ledger.record('k2', { issue: 2, engine: 'model', decision: { kind: 'docs', severity: 'low', labels: ['documentation'], needs_info: true, duplicate_of: null, confidence: 0.3 } });
-  ledger.recordFailure('k3', { issue: 3, message: 'rejected' });
+  ledger.recordFailure('k3', { issue: 3, engine: 'model', message: 'rejected' });
   return { config, ledger };
 }
 

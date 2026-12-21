@@ -1,0 +1,166 @@
+{
+  "sweepId": 1,
+  "at": "2026-12-21T16:16:50.270Z",
+  "sinceIso": "2026-12-20T16:16:49.813Z",
+  "queue": [
+    {
+      "number": 5792,
+      "title": "toSSG fails with \"Path traversal detected\" when dir is / (joinPaths drops the root slash)",
+      "body": "Hi! I'd love to help with this one.\n\nI noticed that `toSSG` fails when the output directory is the filesystem root, `{ dir: '/' }`. I saw this on `main` at `f740898a125172f74040fcbd6d75f3f5d1ea624e` (5.0.4).\n\n### What happens\n\nThe root cause is in [`src/helper/ssg/utils.ts`](https://github.com/honojs/hono/blob/f740898a125172f74040fcbd6d75f3f5d1ea624e/src/helper/ssg/utils.ts).\n\n- [`normalizePath`](https://github.com/honojs/hono/blob/f740898a125172f74040fcbd6d75f3f5d1ea624e/src/helper/ssg/utils.ts#L16-L18) strips trailing slashes, so a lone `'/`' becomes `''`.\n- [`joinPaths`](https://github.com/honojs/hono/blob/f740898a125172f74040fcbd6d75f3f5d1ea624e/src/helper/ssg/utils.ts#L55-L58) then checks `paths[0][0] === '/'` on that already-stripped value. For `dir: '/'` the check is false, so the leading slash is lost and `joinPaths('/', 'index.html')` returns `'index.html'` instead of `'/index.html'`.\n- [`toSegments`](https://github.com/honojs/hono/blob/f740898a125172f74040fcbd6d75f3f5d1ea624e/src/helper/ssg/utils.ts#L82) turns `joinPaths('/')`, which is `''`, into `[]`, while the file path `'index.html'` is treated as relative. `ensureWithinOutDir` sees the mismatch and throws.\n\n### Repro\n\n```ts\nimport { Hono } from 'hono'\nimport { toSSG } from 'hono/ssg'\n\nconst app = new Hono()\napp.get('/', (c) => c.html('Hello'))\napp.get('/about', (c) => c.text('About'))\n\nconst fs = { writeFile: async () => {}, mkdir: async () => {} }\nconst result = await toSSG(app, fs, { dir: '/' })\nconsole.log(result.success, result.files, result.error?.message)\n```\n\nOn `f740898` this prints:\n\n```text\nfalse [] Path traversal detected: \"index.html\" is outside the output directory\n```\n\nAnd directly:\n\n```ts\njoinPaths('/') // ''\njoinPaths('/', 'index.html') // 'index.html'\n```\n\nWith `{ dir: '/tmp/out' }` the same app succeeds, so it looks specific to the root.\n\n### Duplicates\n\nI checked open and closed issues and PRs for `toSSG`, `joinPaths`, \"Path traversal\" and the filesystem root. The older `joinPaths` fixes (#2798, #2809) and the recent symlink fix (#5757) are about different problems, and I didn't find anything about `dir: '/'`.\n\n### Proposed fix\n\nKeep the filesystem root as `'/'` in `normalizePath` instead of stripping it to `''`, and have `toSegments` treat `'/` the same way it treats `''` (as no segments), since the root has no path segments of its own. With that, `joinPaths('/', 'index.html')` returns `'/index.html'` and `ensureWithinOutDir('/', '/index.html')` passes.\n\nThe path-traversal checks stay in place: `joinPaths('/tmp/out', '../../../etc/passwd')` still resolves outside the output directory and throws, and a relative file path under `outDir: '/'` (for example `'index.html'`) is still rejected.\n\nOne question: is writing straight into `'/'` something you'd like `toSSG` to support, or would you rather reject `dir: '/'` with a clearer error? Happy to go either way.\n\nThanks!\n",
+      "updated_at": "2026-12-21T14:38:23Z",
+      "labels": [
+        {
+          "name": "bug"
+        },
+        {
+          "name": "needs decision"
+        }
+      ],
+      "author_association": "NONE",
+      "comments": 0,
+      "url": "https://github.com/honojs/hono/issues/5792",
+      "neighbours": [
+        {
+          "number": 5789,
+          "title": "`hono/jsx`: an async component inside a component that calls `use()` renders as `[object Promise]`"
+        },
+        {
+          "number": 5706,
+          "title": "[Discussion] The future of hooks in hono/jsx: Signals first"
+        },
+        {
+          "number": 5682,
+          "title": "`c.json()` in an exported generic function fails declaration emit with TS7056 since 4.13.19"
+        },
+        {
+          "number": 5787,
+          "title": "Import order in dist varies between builds"
+        }
+      ]
+    },
+    {
+      "number": 5789,
+      "title": "`hono/jsx`: an async component inside a component that calls `use()` renders as `[object Promise]`",
+      "body": "### What version of Hono are you using?\n\n5.0.3 (also happens on `main` at 05f8894)\n\n### What runtime/platform is your app running on? (with version if possible)\n\nNode.js v20.19.6, macOS\n\n### What steps can reproduce the bug?\n\n```tsx\nimport { Hono } from 'hono'\nimport { ErrorBoundary, use } from 'hono/jsx'\nimport { Suspense } from 'hono/jsx/streaming'\n\nconst Comments = async () => <p>comments</p>\n\nconst Post = ({ data }: { data: Promise<string> }) => (\n  <article>\n    <h1>{use(data)}</h1>\n    <Comments />\n  </article>\n)\n\nconst app = new Hono()\n\napp.get('/', (c) =>\n  c.html(\n    <ErrorBoundary fallback={<p>error</p>}>\n      <Suspense fallback={<p>loading</p>}>\n        <Post data={Promise.resolve('Hello')} />\n      </Suspense>\n    </ErrorBoundary>\n  )\n)\n\nconsole.log(await (await app.request('/')).text())\n```\n\n### What is the expected behavior?\n\n```html\n<article><h1>Hello</h1><p>comments</p></article>\n```\n\n### What do you see instead?\n\n```\n[object Promise]\n```\n\nAlso, if `Comments` throws, the `ErrorBoundary` doesn't catch it. The response is still `[object Promise]`, and then the process crashes with an unhandled rejection.\n\n### Additional information\n\n- Same result with only `Suspense` or only `ErrorBoundary` around `Post`.\n- Same result if `Comments` is replaced with a nested `Suspense` or `ErrorBoundary`, even with sync children.\n- `renderToReadableStream()` streams `[object Promise]` too.\n- It works fine if `Post` is an async component that does `await data` instead of `use(data)`.\n- Looks like the content rendered again after the `use()` promise resolves can still contain promises, but they get joined with `join('')` without being awaited.\n- I fixed it by awaiting them before `join('')` in both `Suspense` and `ErrorBoundary`, and added tests: https://github.com/ashunar0/hono/commit/e785822046dc50db2ebe3d6d13e1d29a9090a60c\n",
+      "updated_at": "2026-12-21T06:51:44Z",
+      "labels": [
+        {
+          "name": "bug"
+        }
+      ],
+      "author_association": "CONTRIBUTOR",
+      "comments": 0,
+      "url": "https://github.com/honojs/hono/issues/5789",
+      "neighbours": [
+        {
+          "number": 5792,
+          "title": "toSSG fails with \"Path traversal detected\" when dir is / (joinPaths drops the root slash)"
+        },
+        {
+          "number": 5706,
+          "title": "[Discussion] The future of hooks in hono/jsx: Signals first"
+        },
+        {
+          "number": 5682,
+          "title": "`c.json()` in an exported generic function fails declaration emit with TS7056 since 4.13.19"
+        },
+        {
+          "number": 5787,
+          "title": "Import order in dist varies between builds"
+        }
+      ]
+    },
+    {
+      "number": 5706,
+      "title": "[Discussion] The future of hooks in hono/jsx: Signals first",
+      "body": "Hono v5 adds Signals to Hono JSX as `hono/jsx/signal` (#5657). I want to talk about what to do with the hooks after that.\n \n### Background\n \n`hono/jsx/dom` has hooks that are compatible with React. But it is hard to keep following React. For example, the Actions of React 19 (`useActionState`, `useOptimistic`, `useFormStatus`) need a lot of code, and we broke and fixed them a few times. And following React does not mean much for Hono. Hono JSX is small, and Signals fit it better: only the text or the attribute is updated, and the component does not render again.\n \n### Proposal\n \n1. From v5, we add no new features to the hooks.\n2. If Signals work well and become stable, we deprecate the hooks that Signals can replace.\n3. We remove them in a later major version.\n \n### Hooks that Signals can replace\n \n- `useState`, `useReducer` → `signal()`\n- `useMemo` → `computed()`\n- `useEffect`, `useLayoutEffect`, `useInsertionEffect` → `effect()`\n- `useSyncExternalStore` → `signal()` and `subscribe()`\n- `useCallback`, `memo`, `useDeferredValue`, `useDebugValue` → not needed\n \n### Hooks that follow React\n \n- `useActionState`, `useOptimistic`, `useFormStatus` → `onSubmit` and `signal()`\n- `useTransition`, `startTransition` → a signal such as `pending`\n- `useViewTransition`, `startViewTransition` → `document.startViewTransition()`\n- `forwardRef`, `useImperativeHandle` → pass `ref` as a prop\n \n### What stays\n \n- `Suspense` and `use`\n- `createContext` and `useContext`\n- `useRef`, `createRef` and `useId`\n \n### Open questions\n \n- Some people use `hono/jsx/dom` as an alias of React to run libraries made for React. It will not work without the hooks. Is it OK to stop it? If we stop it, [`@hono/react-compat`](https://github.com/honojs/middleware/tree/main/packages/react-compat) will not be needed, and we will deprecate it.\n- `useTransition` works with `Suspense` on the client. What should happen while `use()` is waiting?\n- Islands of HonoX use `useState` today. We need a migration guide, and a time when hooks and Signals work together.\n \nNothing is decided. Please tell us what you think.",
+      "updated_at": "2026-12-21T04:12:25Z",
+      "labels": [],
+      "author_association": "MEMBER",
+      "comments": 2,
+      "url": "https://github.com/honojs/hono/issues/5706",
+      "neighbours": [
+        {
+          "number": 5792,
+          "title": "toSSG fails with \"Path traversal detected\" when dir is / (joinPaths drops the root slash)"
+        },
+        {
+          "number": 5789,
+          "title": "`hono/jsx`: an async component inside a component that calls `use()` renders as `[object Promise]`"
+        },
+        {
+          "number": 5682,
+          "title": "`c.json()` in an exported generic function fails declaration emit with TS7056 since 4.13.19"
+        },
+        {
+          "number": 5787,
+          "title": "Import order in dist varies between builds"
+        }
+      ]
+    },
+    {
+      "number": 5682,
+      "title": "`c.json()` in an exported generic function fails declaration emit with TS7056 since 4.13.19",
+      "body": "### What version of Hono are you using?\n\n4.13.22 (also 4.13.19, 4.13.20 and 4.13.21; 4.13.18 works)\n\n### What runtime/platform is your app running on? (with version if possible)\n\nNode.js, type-check only. TypeScript 5.9.3, 6.0.3 and 7.0.2.\n\n### What steps can reproduce the bug?\n\n`index.ts`:\n\n```ts\nimport type { Context } from 'hono'\n\nexport const refused = <Reason extends string>(c: Context, reason: Reason) =>\n  c.json({ reason }, 403)\n```\n\n`tsconfig.json`:\n\n```json\n{ \"compilerOptions\": { \"target\": \"ES2022\", \"module\": \"ESNext\", \"moduleResolution\": \"Bundler\", \"lib\": [\"ES2022\", \"DOM\"], \"types\": [], \"strict\": true, \"skipLibCheck\": true, \"declaration\": true, \"emitDeclarationOnly\": true, \"outDir\": \"dist\" }, \"files\": [\"index.ts\"] }\n```\n\n`npx tsc -p .`\n\n### What is the expected behavior?\n\n`dist/index.d.ts` is written, as with 4.13.18.\n\n### What do you see instead?\n\n```\nindex.ts(3,14): error TS7056: The inferred type of this node exceeds the maximum length the compiler will serialize. An explicit type annotation is needed.\n```\n\nTypeScript 6.0.3 also takes 40 to 60 seconds to report it.\n\n### Additional information\n\nSince #5645, `JSONParsed` is an alias of `JSONParsedInner`, and the recursion goes through `JSONParsedInner` and `JSONParsedStep`, which are not exported. For an unresolved type parameter, TypeScript cannot name them in the `.d.ts`, so it seems to write them out until it reaches its limit. In 4.13.18 it wrote `import(\"hono/utils/types\").JSONParsed`. #5658 does not change this.\n\nExporting `JSONParsedInner` and `JSONParsedStep` in 4.13.22 makes the example compile.\n",
+      "updated_at": "2026-12-21T00:30:42Z",
+      "labels": [],
+      "author_association": "NONE",
+      "comments": 3,
+      "url": "https://github.com/honojs/hono/issues/5682",
+      "neighbours": [
+        {
+          "number": 5792,
+          "title": "toSSG fails with \"Path traversal detected\" when dir is / (joinPaths drops the root slash)"
+        },
+        {
+          "number": 5789,
+          "title": "`hono/jsx`: an async component inside a component that calls `use()` renders as `[object Promise]`"
+        },
+        {
+          "number": 5706,
+          "title": "[Discussion] The future of hooks in hono/jsx: Signals first"
+        },
+        {
+          "number": 5787,
+          "title": "Import order in dist varies between builds"
+        }
+      ]
+    },
+    {
+      "number": 5787,
+      "title": "Import order in dist varies between builds",
+      "body": "### What version of Hono are you using?\n\n5.0.3 (also 4.13.26)\n\n### What runtime/platform is your app running on? (with version if possible)\n\nNode.js 24\n\n### What steps can reproduce the bug?\n\nRun `npm diff --diff=hono@5.0.2 --diff=hono@5.0.3 -- dist/middleware/language/language.js`. Its two imports swap order without source changes, and two require lines in dist/cjs/helper/css/index.js also swapped between 4.13.26 and 4.13.27.\n\npackage.json:366 pins vite-plus 1.0.0, which bundles tsdown 0.23.0 and leaves the `pack.entry` glob in vite.config.ts:363 unsorted (rolldown/tsdown#1134). This causes noisy diffs across builds and releases.\n\nUpgrading vite-plus to 1.9.0+ on main (tsdown 0.23.8, rolldown/tsdown#1130) fixes this for hono and the adapters. Sorting the entry list in vite.config.ts avoids it on 1.0.0.",
+      "updated_at": "2026-12-20T23:08:11Z",
+      "labels": [
+        {
+          "name": "bug"
+        },
+        {
+          "name": "needs decision"
+        }
+      ],
+      "author_association": "NONE",
+      "comments": 0,
+      "url": "https://github.com/honojs/hono/issues/5787",
+      "neighbours": [
+        {
+          "number": 5792,
+          "title": "toSSG fails with \"Path traversal detected\" when dir is / (joinPaths drops the root slash)"
+        },
+        {
+          "number": 5789,
+          "title": "`hono/jsx`: an async component inside a component that calls `use()` renders as `[object Promise]`"
+        },
+        {
+          "number": 5706,
+          "title": "[Discussion] The future of hooks in hono/jsx: Signals first"
+        },
+        {
+          "number": 5682,
+          "title": "`c.json()` in an exported generic function fails declaration emit with TS7056 since 4.13.19"
+        }
+      ]
+    }
+  ],
+  "snapshot": "/workspace/nightshift-triage/runs/sweeps/sweep-1.json"
+}
