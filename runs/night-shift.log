@@ -168,3 +168,14 @@
 2026-12-21T16:55:22.450Z INFO  heartbeat sweep=7 waitedSeconds=30 ledgerDone=5
 2026-12-21T16:55:22.453Z INFO  shift.complete sweeps=7 minutes=39 ledger={"total":5,"done":5,"failed":0} stoppedEarly=true reason=tick budget spent
 2026-12-21T16:55:57.048Z INFO  morning.written file=/workspace/nightshift-triage/reports/morning-2026-12-21.md issues=5 agreed=3
+2026-12-21T17:15:15.882Z INFO  shift.boot repo=honojs/hono engine=keyword baseline (no model configured) pid=997 endsAt=2026-12-21T22:16:49.345Z sweepsDone=7 ledgerDone=5
+2026-12-21T17:15:16.329Z INFO  taxonomy labels=enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware
+2026-12-21T17:15:17.031Z INFO  intake sweep=8 seen=5 queued=0 alreadyDone=5
+2026-12-21T17:15:17.032Z INFO  sweep.idle sweep=8 note=nothing new since the last sweep
+2026-12-21T17:15:32.034Z INFO  heartbeat sweep=8 waitedSeconds=15 ledgerDone=5
+2026-12-21T17:15:47.039Z INFO  heartbeat sweep=8 waitedSeconds=30 ledgerDone=5
+2026-12-21T17:15:47.789Z INFO  intake sweep=9 seen=5 queued=0 alreadyDone=5
+2026-12-21T17:15:47.802Z INFO  sweep.idle sweep=9 note=nothing new since the last sweep
+2026-12-21T17:16:02.808Z INFO  heartbeat sweep=9 waitedSeconds=15 ledgerDone=5
+2026-12-21T17:16:17.813Z INFO  heartbeat sweep=9 waitedSeconds=30 ledgerDone=5
+2026-12-21T17:16:17.815Z INFO  shift.complete sweeps=9 minutes=59 ledger={"total":5,"done":5,"failed":0} stoppedEarly=true reason=tick budget spent

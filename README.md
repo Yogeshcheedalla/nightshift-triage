@@ -120,6 +120,14 @@ Two honest caveats. The sample only contains two kinds because those are the onl
 
 The expensive part of this job is not classification, it is trust. Today the crew proposes and a human confirms. As models get better at reading a repository's context (its tests, its recent commits, its closed duplicates), the same pipeline can take on the next steps: reproducing a bug before labelling it, drafting the first reply, and closing duplicates with a citation. The architecture does not change for any of that; what changes is which decisions the verifier is willing to sign off on. The verifier is where that line moves, and it is deliberately a place a person can read and edit.
 
+## AI tools used
+
+The rules ask for Tirion to be the main tool this was built with, and for any other AI tool to be listed.
+
+- **Tirion** (Sonar's coding agent): used in the project folder to write the modules listed in the build log below, and to review the rest.
+- **Omega** (@future-agi/omega-core 1.9.0): the runtime the crew runs on.
+- **Instinct**, an AI assistant working under the author's direction: wrote the first pass of the scaffolding, tests and documentation, and ran the shift. Its work is in the git history like everything else.
+
 ## Licence
 
 MIT.
