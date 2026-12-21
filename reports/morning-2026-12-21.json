@@ -1,0 +1,37 @@
+{
+  "repo": "honojs/hono",
+  "startedAt": "2026-12-21T16:16:49.345Z",
+  "endedAt": "2026-12-21T16:55:22.453Z",
+  "minutes": 39,
+  "sweeps": 7,
+  "engine": "heuristic",
+  "issues": 5,
+  "failed": 0,
+  "byKind": [
+    [
+      "bug",
+      4
+    ],
+    [
+      "feature",
+      1
+    ]
+  ],
+  "bySeverity": [
+    [
+      "medium",
+      5
+    ]
+  ],
+  "needsInfo": 0,
+  "lowConfidence": 5,
+  "duplicates": 0,
+  "modelCalls": 0,
+  "promptTokens": 0,
+  "completionTokens": 0,
+  "costUsd": 0,
+  "meanLatencyMs": 0,
+  "perHour": 7.7,
+  "retries": 0,
+  "rejections": 0
+}

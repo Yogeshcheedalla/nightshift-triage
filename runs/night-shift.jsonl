@@ -156,3 +156,15 @@
 {"at":"2026-12-21T16:35:47.625Z","level":"INFO","event":"eval.issue","issue":3908,"human":"feature","model":"bug","baseline":"bug"}
 {"at":"2026-12-21T16:35:47.626Z","level":"INFO","event":"eval.issue","issue":4765,"human":"feature","model":"bug","baseline":"bug"}
 {"at":"2026-12-21T16:35:47.626Z","level":"INFO","event":"eval.issue","issue":5617,"human":"feature","model":"feature","baseline":"feature"}
+{"at":"2026-12-21T16:54:20.785Z","level":"INFO","event":"shift.boot","repo":"honojs/hono","engine":"keyword baseline (no model configured)","pid":1021,"endsAt":"2026-12-21T22:16:49.345Z","sweepsDone":5,"ledgerDone":5}
+{"at":"2026-12-21T16:54:21.169Z","level":"INFO","event":"taxonomy","labels":"enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware"}
+{"at":"2026-12-21T16:54:21.797Z","level":"INFO","event":"intake","sweep":6,"seen":5,"queued":0,"alreadyDone":5}
+{"at":"2026-12-21T16:54:21.798Z","level":"INFO","event":"sweep.idle","sweep":6,"note":"nothing new since the last sweep"}
+{"at":"2026-12-21T16:54:36.800Z","level":"INFO","event":"heartbeat","sweep":6,"waitedSeconds":15,"ledgerDone":5}
+{"at":"2026-12-21T16:54:51.802Z","level":"INFO","event":"heartbeat","sweep":6,"waitedSeconds":30,"ledgerDone":5}
+{"at":"2026-12-21T16:54:52.447Z","level":"INFO","event":"intake","sweep":7,"seen":5,"queued":0,"alreadyDone":5}
+{"at":"2026-12-21T16:54:52.447Z","level":"INFO","event":"sweep.idle","sweep":7,"note":"nothing new since the last sweep"}
+{"at":"2026-12-21T16:55:07.448Z","level":"INFO","event":"heartbeat","sweep":7,"waitedSeconds":15,"ledgerDone":5}
+{"at":"2026-12-21T16:55:22.450Z","level":"INFO","event":"heartbeat","sweep":7,"waitedSeconds":30,"ledgerDone":5}
+{"at":"2026-12-21T16:55:22.453Z","level":"INFO","event":"shift.complete","sweeps":7,"minutes":39,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":true,"reason":"tick budget spent"}
+{"at":"2026-12-21T16:55:57.048Z","level":"INFO","event":"morning.written","file":"/workspace/nightshift-triage/reports/morning-2026-12-21.md","issues":5,"agreed":3}

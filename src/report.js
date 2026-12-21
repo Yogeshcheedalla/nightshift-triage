@@ -55,6 +55,7 @@ export function collectFacts({ config, ledger }) {
  * and reports what moved underneath us overnight.
  */
 export async function driftCheck({ config, github, ledger, log }) {
+  const shift = readJson(config.paths.shift, null);
   const engine = shift?.engine;
   const done = ledger.entries().filter((entry) => entry.status === 'done' && (engine === undefined || entry.engine === engine));
   const rows = [];

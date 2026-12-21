@@ -67,3 +67,34 @@ test('the report is written to the reports folder', () => {
   assert.ok(saved.markdownFile.endsWith('morning-2026-12-21.md'));
   assert.ok(saved.jsonFile.endsWith('morning-2026-12-21.json'));
 });
+
+test('the drift check compares the ledger against the repository now', async () => {
+  const { config, ledger } = fixture();
+  const github = {
+    issue: async (repo, number) => ({
+      number,
+      title: `Issue ${number}`,
+      state: 'open',
+      updated_at: '2026-12-22T01:00:00Z',
+      labels: number === 1 ? [{ name: 'bug' }] : [],
+      html_url: `https://example.test/${number}`
+    })
+  };
+  const log = { info: () => {}, warn: () => {} };
+  const { driftCheck } = await import('../src/report.js');
+  const rows = await driftCheck({ config, github, ledger, log });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].agreed, true);
+  assert.equal(rows[0].changedSinceTriage, true);
+  assert.equal(rows[1].agreed, false);
+});
+
+test('a failing lookup is recorded instead of thrown', async () => {
+  const { config, ledger } = fixture();
+  const github = { issue: async () => { throw new Error('gone'); } };
+  const log = { info: () => {}, warn: () => {} };
+  const { driftCheck } = await import('../src/report.js');
+  const rows = await driftCheck({ config, github, ledger, log });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].error, 'gone');
+});
