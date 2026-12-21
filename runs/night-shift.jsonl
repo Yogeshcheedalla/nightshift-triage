@@ -36,3 +36,42 @@
 {"at":"2026-12-21T16:16:50.400Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":16}
 {"at":"2026-12-21T16:16:50.402Z","level":"INFO","event":"checkpoint","phase":"finished","superstep":16}
 {"at":"2026-12-21T16:16:50.403Z","level":"INFO","event":"sweep.done","sweep":1,"status":"succeeded","issues":5,"ms":118}
+{"at":"2026-12-21T16:19:40.315Z","level":"INFO","event":"shift.boot","repo":"honojs/hono","engine":"keyword baseline (no model configured)","pid":4352,"endsAt":"2026-12-21T22:19:40.312Z","sweepsDone":0,"ledgerDone":5}
+{"at":"2026-12-21T16:19:40.676Z","level":"INFO","event":"taxonomy","labels":"enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware"}
+{"at":"2026-12-21T16:19:40.697Z","level":"WARN","event":"sweep.snapshot.reuse","sweep":1,"issues":5}
+{"at":"2026-12-21T16:19:40.716Z","level":"INFO","event":"sweep.start","sweep":1,"issues":5,"engine":"heuristic"}
+{"at":"2026-12-21T16:19:40.729Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":0}
+{"at":"2026-12-21T16:19:40.733Z","level":"INFO","event":"classify.heuristic","issue":5792,"kind":"bug"}
+{"at":"2026-12-21T16:19:40.735Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":1}
+{"at":"2026-12-21T16:19:40.737Z","level":"INFO","event":"verify.ok","issue":5792,"kind":"bug","labels":"bug"}
+{"at":"2026-12-21T16:19:40.741Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":2}
+{"at":"2026-12-21T16:19:40.742Z","level":"INFO","event":"record","issue":5792,"key":"triage:heuristic:honojs/hono#5792@2026-12-21T14:38:23Z","kind":"bug","severity":"medium"}
+{"at":"2026-12-21T16:19:40.744Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":3}
+{"at":"2026-12-21T16:19:40.745Z","level":"INFO","event":"classify.heuristic","issue":5789,"kind":"bug"}
+{"at":"2026-12-21T16:19:40.747Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":4}
+{"at":"2026-12-21T16:19:40.748Z","level":"INFO","event":"verify.ok","issue":5789,"kind":"bug","labels":"bug"}
+{"at":"2026-12-21T16:19:40.750Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":5}
+{"at":"2026-12-21T16:19:40.751Z","level":"INFO","event":"record","issue":5789,"key":"triage:heuristic:honojs/hono#5789@2026-12-21T06:51:44Z","kind":"bug","severity":"medium"}
+{"at":"2026-12-21T16:19:40.753Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":6}
+{"at":"2026-12-21T16:19:40.754Z","level":"INFO","event":"classify.heuristic","issue":5706,"kind":"feature"}
+{"at":"2026-12-21T16:19:40.756Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":7}
+{"at":"2026-12-21T16:19:40.757Z","level":"INFO","event":"verify.ok","issue":5706,"kind":"feature","labels":"enhancement"}
+{"at":"2026-12-21T16:19:40.761Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":8}
+{"at":"2026-12-21T16:19:40.763Z","level":"INFO","event":"record","issue":5706,"key":"triage:heuristic:honojs/hono#5706@2026-12-21T04:12:25Z","kind":"feature","severity":"medium"}
+{"at":"2026-12-21T16:19:40.765Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":9}
+{"at":"2026-12-21T16:19:40.767Z","level":"INFO","event":"classify.heuristic","issue":5682,"kind":"bug"}
+{"at":"2026-12-21T16:19:40.775Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":10}
+{"at":"2026-12-21T16:19:40.777Z","level":"INFO","event":"verify.ok","issue":5682,"kind":"bug","labels":"bug"}
+{"at":"2026-12-21T16:19:40.781Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":11}
+{"at":"2026-12-21T16:19:40.782Z","level":"INFO","event":"record","issue":5682,"key":"triage:heuristic:honojs/hono#5682@2026-12-21T00:30:42Z","kind":"bug","severity":"medium"}
+{"at":"2026-12-21T16:19:40.784Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":12}
+{"at":"2026-12-21T16:19:40.785Z","level":"INFO","event":"classify.heuristic","issue":5787,"kind":"bug"}
+{"at":"2026-12-21T16:19:40.789Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":13}
+{"at":"2026-12-21T16:19:40.791Z","level":"INFO","event":"verify.ok","issue":5787,"kind":"bug","labels":"bug"}
+{"at":"2026-12-21T16:19:40.948Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":14}
+{"at":"2026-12-21T16:19:40.949Z","level":"INFO","event":"record","issue":5787,"key":"triage:heuristic:honojs/hono#5787@2026-12-20T23:08:11Z","kind":"bug","severity":"medium"}
+{"at":"2026-12-21T16:19:40.951Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":15}
+{"at":"2026-12-21T16:19:40.954Z","level":"INFO","event":"checkpoint","phase":"after_superstep","superstep":16}
+{"at":"2026-12-21T16:19:40.955Z","level":"INFO","event":"checkpoint","phase":"finished","superstep":16}
+{"at":"2026-12-21T16:19:40.956Z","level":"INFO","event":"sweep.done","sweep":1,"status":"succeeded","issues":5,"ms":255}
+{"at":"2026-12-21T16:21:20.684Z","level":"INFO","event":"shift.complete","sweeps":1,"minutes":2,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":false,"reason":"tick budget spent"}
