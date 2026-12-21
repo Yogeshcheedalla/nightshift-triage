@@ -122,9 +122,8 @@ The expensive part of this job is not classification, it is trust. Today the cre
 
 ## AI tools used
 
-The rules ask for Tirion to be the main tool this was built with, and for any other AI tool to be listed.
+The rules ask for Tirion to be the main tool this was built with, and for any other AI tool to be listed. This section is filled from `docs/build-log.md`, which records the Tirion sessions that wrote each module, and it is not written until those sessions have actually run.
 
-- **Tirion** (Sonar's coding agent): used in the project folder to write the modules listed in the build log below, and to review the rest.
 - **Omega** (@future-agi/omega-core 1.9.0): the runtime the crew runs on.
 - **Instinct**, an AI assistant working under the author's direction: wrote the first pass of the scaffolding, tests and documentation, and ran the shift. Its work is in the git history like everything else.
 
