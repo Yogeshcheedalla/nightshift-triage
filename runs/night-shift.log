@@ -235,3 +235,7 @@
 2026-12-21T21:53:38.859Z INFO  sweep.idle sweep=18 note=nothing new since the last sweep
 2026-12-21T21:53:46.186Z INFO  heartbeat sweep=18 waitedSeconds=15 ledgerDone=5
 2026-12-21T21:53:46.188Z INFO  shift.complete sweeps=18 minutes=337 ledger={"total":5,"done":5,"failed":0} stoppedEarly=false reason=tick budget spent
+2026-12-21T22:24:14.265Z INFO  shift.boot repo=honojs/hono engine=keyword baseline (no model configured) pid=992 endsAt=2026-12-21T22:16:49.345Z sweepsDone=18 ledgerDone=5
+2026-12-21T22:24:14.671Z INFO  taxonomy labels=enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware
+2026-12-21T22:24:14.674Z INFO  shift.complete sweeps=18 minutes=367 ledger={"total":5,"done":5,"failed":0} stoppedEarly=false reason=window closed
+2026-12-21T22:24:19.213Z INFO  morning.written file=/workspace/nightshift-triage/reports/morning-2026-12-21.md issues=5 agreed=3

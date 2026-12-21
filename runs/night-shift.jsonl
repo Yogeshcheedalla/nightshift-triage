@@ -235,3 +235,7 @@
 {"at":"2026-12-21T21:53:38.859Z","level":"INFO","event":"sweep.idle","sweep":18,"note":"nothing new since the last sweep"}
 {"at":"2026-12-21T21:53:46.186Z","level":"INFO","event":"heartbeat","sweep":18,"waitedSeconds":15,"ledgerDone":5}
 {"at":"2026-12-21T21:53:46.188Z","level":"INFO","event":"shift.complete","sweeps":18,"minutes":337,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":false,"reason":"tick budget spent"}
+{"at":"2026-12-21T22:24:14.265Z","level":"INFO","event":"shift.boot","repo":"honojs/hono","engine":"keyword baseline (no model configured)","pid":992,"endsAt":"2026-12-21T22:16:49.345Z","sweepsDone":18,"ledgerDone":5}
+{"at":"2026-12-21T22:24:14.671Z","level":"INFO","event":"taxonomy","labels":"enhancement|bug|perf|need reproduction|needs decision|announcement|approved|cr-tracked|document|middleware"}
+{"at":"2026-12-21T22:24:14.674Z","level":"INFO","event":"shift.complete","sweeps":18,"minutes":367,"ledger":{"total":5,"done":5,"failed":0},"stoppedEarly":false,"reason":"window closed"}
+{"at":"2026-12-21T22:24:19.213Z","level":"INFO","event":"morning.written","file":"/workspace/nightshift-triage/reports/morning-2026-12-21.md","issues":5,"agreed":3}

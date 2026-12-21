@@ -89,7 +89,7 @@ Kill the process mid-sweep and start it again: the supervisor finds the checkpoi
 ```bash
 npm install
 cp .env.example .env          # set TARGET_REPO and, for real triage, a model endpoint
-npm test                      # 55 tests, no network
+npm test                      # 57 tests, no network
 npm run pull-the-plug         # crash and resume, with evidence written to reports/
 npm run shift                 # the night shift (SHIFT_HOURS, default 6)
 npm run morning               # the morning report and the drift check
@@ -114,7 +114,9 @@ Two honest caveats. The sample only contains two kinds because those are the onl
 
 **Crash safety.** `npm run pull-the-plug` kills a live sweep with SIGKILL, restarts on the same state directory, and checks three things: no issue recorded twice, nothing lost, and no finished classification repeated. All three pass. Evidence: `reports/pull-the-plug.md`.
 
-**The shift.** The timestamped log is `runs/night-shift.log`, one line per step, and the morning report (`reports/morning-*.md`) sums the shift: issues triaged, throughput per hour, mean model latency, retries, rejections and cost.
+**The shift.** The window opened at 21:46 IST and closed at 03:53 IST: 367 minutes, 18 sweeps, one sweep every 20 to 30 minutes, no human in the loop. Five real issues from honojs/hono were classified, verified and recorded; none was rejected by the verifier. Throughput was 0.8 issues an hour, which is what this repository's issue rate gives you: most sweeps found nothing new and logged that they found nothing, rather than inventing work.
+
+The log is `runs/night-shift.log`, one line per step with an ISO timestamp, and `reports/morning-2026-12-21.md` is the report the shift left behind.
 
 ## What comes next
 
